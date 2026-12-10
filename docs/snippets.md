@@ -83,7 +83,7 @@ title: Snippet reference
 
 ## VSS (ui2 stylesheet)
 
-`.vss` files are mapped to the pinned CSS grammar by `languages/vss/config.toml`; 5 snippets live in `snippets/vss.json`:
+`.vss` files are mapped to Zed's built-in CSS grammar by `languages/vss/config.toml`; 5 snippets live in `snippets/vss.json`:
 
 | Name | Prefix | Description |
 |---|---|---|

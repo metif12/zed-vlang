@@ -59,8 +59,9 @@ Run buttons, and a docs site. `lv37/zed-v` ships none of those.
 - `(match_expression) @indent`, matching `v fmt`'s two-level match-arm
   indentation (arms sit at +2 relative to the enclosing block body).
 - `redactions.scm`, one of the ten loadable query assets, previously absent.
-- VSS (`.vss`, ui2 stylesheet) language support, reusing the pinned CSS
-  grammar (tree-sitter-css v0.25.0) under its own language id. **measured**
+- VSS (`.vss`, ui2 stylesheet) language support, reusing Zed's built-in CSS
+  grammar (queries validated against tree-sitter-css v0.25.0) under its own
+  language id. **measured**
   on vscode-vlang's `sample.vss` / `realworld.vss`: 9 / 23 ERROR nodes over
   140 / 147 lines, concentrated on `@variable` uses; VSS variables are
   captured with `(at_keyword) @variable`, and `prop: @var` loses the

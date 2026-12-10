@@ -37,6 +37,15 @@ def main() -> int:
         if not (ROOT / rel).is_file():
             fail(f"extension.toml: snippet file missing: {rel}")
 
+    # Grammars the extension relies on but does not pin: VSS uses Zed core's
+    # built-in CSS grammar (the CSS parser's wasm exports tree_sitter_css, so
+    # it cannot be registered under another name). Its queries are validated
+    # against the tree-sitter-css release they were written and measured
+    # against.
+    builtin_grammars = {
+        "css": "dda5cfc5722c429eaba1c910ca32c2c0c5bb1a3f",
+    }
+
     configs: dict[str, dict] = {}
     for lang_dir in sorted(p for p in (ROOT / "languages").iterdir() if p.is_dir()):
         cfg_path = lang_dir / "config.toml"
@@ -45,9 +54,10 @@ def main() -> int:
             continue
         lang_cfg = tomllib.loads(cfg_path.read_text(encoding="utf-8"))
         configs[lang_dir.name] = lang_cfg
-        if lang_cfg.get("grammar") not in grammars:
+        grammar_key = lang_cfg.get("grammar")
+        if grammar_key not in grammars and grammar_key not in builtin_grammars:
             fail(f"languages/{lang_dir.name}/config.toml: grammar "
-                 f"{lang_cfg.get('grammar')!r} is not declared in extension.toml")
+                 f"{grammar_key!r} is not declared in extension.toml")
 
     cfg = configs.get("v", {})
 
@@ -138,7 +148,8 @@ def main() -> int:
     }
     for lang, lang_cfg in configs.items():
         grammar_key = lang_cfg.get("grammar")
-        rev = grammars.get(grammar_key, {}).get("rev", "")
+        rev = (grammars.get(grammar_key, {}).get("rev")
+               or builtin_grammars.get(grammar_key, ""))
         if not re.fullmatch(r"[0-9a-f]{40}", rev):
             continue  # already reported above
         source = grammar_sources.get(grammar_key)

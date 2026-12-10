@@ -1,6 +1,7 @@
 name = "VSS"
-# VSS (ui2 stylesheet) is CSS-shaped; there is no dedicated tree-sitter-vss,
-# so the language reuses the pinned CSS grammar from extension.toml.
+# VSS (ui2 stylesheet) is CSS-shaped; there is no dedicated tree-sitter-vss.
+# Zed core already ships the CSS grammar, so reuse it rather than pinning a
+# duplicate (an extension grammar named `css` is ignored).
 grammar = "css"
 path_suffixes = ["vss"]
 line_comments = ["// "]

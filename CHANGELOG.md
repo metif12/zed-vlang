@@ -16,7 +16,8 @@ All notable changes, per release tag. Untagged work sits under
 - **`byte` snippet renamed to `u8`.** vscode-vlang#551 established that
   `byte` is no longer a type; `u8` is the current spelling. `byteptr` stays.
 - **VSS (ui2 stylesheet) language support.** `.vss` files get their own
-  language id, backed by the pinned CSS grammar (tree-sitter-css v0.25.0),
+  language id, backed by Zed's built-in CSS grammar (queries validated
+  against tree-sitter-css v0.25.0),
   with CSS-style highlighting, VSS `@variable` and `light`/`dark` captures,
   brackets, indents, and the 5 snippets from vscode-vlang#638. Measured on
   upstream's fixtures: rules and declarations parse, with ERROR nodes around

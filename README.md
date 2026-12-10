@@ -102,7 +102,7 @@ If the install fails, the log names the exact cause; see
   (kept in a single file because Zed matches snippet files by language
   name) — and 5 VSS snippets in `vss.json`.
 - **VSS**: `.vss` (ui2 stylesheet) files open with their own language id,
-  backed by the pinned CSS grammar: CSS-style highlighting plus VSS
+  backed by Zed's built-in CSS grammar: CSS-style highlighting plus VSS
   `@variables` and `light`/`dark` blocks, brackets, indents and the upstream
   VSS snippets. VSS is CSS-shaped, not V, so it gets no VLS integration.
 - **Tasks**: extensions cannot ship tasks in Zed, so add these to your

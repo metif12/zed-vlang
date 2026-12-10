@@ -1,4 +1,4 @@
-; Base captures adapted from the pinned CSS grammar's own highlights.scm
+; Base captures adapted from the CSS grammar's own highlights.scm
 ; (tree-sitter-css v0.25.0), plus VSS-specific additions at the end.
 
 (comment) @comment

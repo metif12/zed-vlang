@@ -11,11 +11,12 @@ snippets = ["./snippets/v.json", "./snippets/vss.json"]
 repository = "https://github.com/undivisible/tree-sitter-v"
 rev = "ed235d6c43c9e29ebcabe8c237cc6823599201c5"
 
-# VSS (ui2 stylesheet) is CSS-shaped, so it reuses the CSS grammar under its
-# own language id. Pinned to the v0.25.0 tag.
-[grammars.css]
-repository = "https://github.com/tree-sitter/tree-sitter-css"
-rev = "dda5cfc5722c429eaba1c910ca32c2c0c5bb1a3f"
+# VSS (ui2 stylesheet) intentionally has no grammar entry here: it reuses Zed
+# core's built-in CSS grammar. An extension grammar named `css` is ignored
+# ("a native grammar with this name is already registered"), and the CSS
+# parser's wasm exports tree_sitter_css, so it cannot be registered under
+# another name either. The queries in languages/vss are validated against
+# tree-sitter-css v0.25.0 (see scripts/check-extension.py).
 
 [language_servers.vls]
 name = "VLS"
