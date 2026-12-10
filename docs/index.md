@@ -41,7 +41,7 @@ symbols, call hierarchy and code actions — read off the live server.
 
 ### Snippets
 
-71 prefixes with working tab stops, synced with upstream.
+71 V prefixes plus 5 VSS snippets with working tab stops, synced with upstream.
 
 </div>
 
@@ -67,14 +67,15 @@ Ported from the feature set of
 [`vscode-vlang`](https://github.com/vlang/vscode-vlang): the same
 Tree-sitter-backed highlighting ideas, the same VLS-first approach to
 completion/diagnostics/code actions, and the same (superset) snippet set —
-our 71 snippets cover all 54 upstream ones plus the 12 `veb` snippets from
-upstream PR #608, with fixed descriptions and richer tab stops.
+our 71 V snippets cover all 54 upstream ones plus the 12 `veb` snippets from
+upstream PR #608, and the VSS language adds upstream's 5 `.vss` snippets,
+with fixed descriptions and richer tab stops.
 
 ## Contents
 
 - [Install](./install.md) — requirements, dev-extension install, verify checklist
 - [Troubleshooting](./troubleshooting.md) — every known install failure, verbatim
-- [Snippet reference](./snippets.md) — all 71 snippets with prefixes
+- [Snippet reference](./snippets.md) — all V and VSS snippets with prefixes
 - [Working with tests](./tests.md) — test/source toggle, skeletons, coverage, c2v
 - [Why the Rust shim stays](./why-rust-shim.md) — why a full-V port is not possible today
 - [Why managed-first](./why-path-only.md) — rationale, and what icons would cost
@@ -86,6 +87,9 @@ upstream PR #608, with fixed descriptions and richer tab stops.
   maintained [`tree-sitter-v`](https://github.com/undivisible/tree-sitter-v)
   grammar: syntax highlighting, bracket matching, outline symbols,
   auto-indent, and inline Run buttons on `fn main` and `fn test_*`.
+- **VSS**: `.vss` (ui2 stylesheet) files open with their own language id,
+  using Zed's built-in CSS grammar: CSS-style highlighting plus VSS
+  `@variables` and `light`/`dark` blocks, brackets, indents and 5 snippets.
 - **Language server** from VLS (started automatically for V files).
   Every capability below is advertised by the live VLS 0.0.3 server
   itself (read off its LSP `initialize` response), and the starred ones
@@ -98,7 +102,8 @@ upstream PR #608, with fixed descriptions and richer tab stops.
   tokens. Go-to-definition and rename additionally need V's V1
   compatibility compiler (`make` on `PATH`). VLS is resolved from `PATH`
   (`v ls --install`); there is no managed download.
-- **Snippets**: 71 prefixes (`fn`, `for`, `stru`, `vapp`, …) with working tab stops.
+- **Snippets**: 71 V prefixes (`fn`, `for`, `stru`, `vapp`, …) and 5 VSS
+  snippets with working tab stops.
 - **Tasks**: copy-paste `.zed/tasks.json` for run/build/test/fmt plus a
   one-time c2v install
   ([README](https://github.com/metif12/zed-vlang#what-you-get)).

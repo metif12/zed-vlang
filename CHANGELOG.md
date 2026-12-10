@@ -3,7 +3,9 @@
 All notable changes, per release tag. Untagged work sits under
 `Unreleased`.
 
-## Unreleased
+## v0.8.0
+
+Released 2026-12-10.
 
 - **VLS settings docs refreshed to the current schema.** `vls.schema.json`
   now documents twelve top-level settings (`defines`, `inlayHints`,
@@ -163,7 +165,7 @@ Released 2026-10-17.
   understands (`inlayHints`, `diagnostics`, `coverageDirectory`), plus
   the measurement that Zed 1.24.2 changes no VLS behaviour for either
   the nested or the flat payload shape. (Both claims later proved wrong;
-  see Unreleased — `coverageDirectory` does not exist, and the payloads do
+  see v0.8.0 — `coverageDirectory` does not exist, and the payloads do
   work against the pinned VLS.)
 - `CHANGELOG.md` added, curated per tag from git history.
 - Install checklist notes format-on-save (via VLS formatting).
