@@ -21,6 +21,12 @@ All notable changes, per release tag. Untagged work sits under
   brackets, indents, and the 5 snippets from vscode-vlang#638. Measured on
   upstream's fixtures: rules and declarations parse, with ERROR nodes around
   `@variable` uses (there is no tree-sitter-vss).
+- **Upstream checks recorded.** V 0.5.2 rejects `byte(1)` but accepts
+  `i32(2)`, so the snippet rename is not cosmetic; tree-sitter-v has no
+  `i32`/`byte` tokens, so no highlight change follows. VLS's reference lens
+  uses `vls.pickReferences` when the client supports `window/showDocument`,
+  which Zed advertises and handles - the visible click flow still needs a
+  GUI check.
 
 ## v0.7.0
 
