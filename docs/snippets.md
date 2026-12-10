@@ -51,7 +51,7 @@ title: Snippet reference
 | snippet.test.fn | test | Code snippet for a test function |
 | snippet.type | ty | Code snippet for 'type' definition |
 | snippet.type.bool | bool | Code snippet for Boolean |
-| snippet.type.byte | byte | Code snippet for Unsigned 8-bit Integer |
+| snippet.type.u8 | u8 | Code snippet for Unsigned 8-bit Integer |
 | snippet.type.byteptr | bptr | Code snippet for Byte* |
 | snippet.type.charptr | cptr | Code snippet for char* |
 | snippet.type.f32 | float32 | Code snippet for 32-bit FloatingPoint |

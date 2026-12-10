@@ -13,6 +13,8 @@ All notable changes, per release tag. Untagged work sits under
   and the `src/lib.rs` comment no longer claim VLS reads only two booleans.
   `coverageDirectory` is documented again: VLS's configuration reads it for
   the generate-test code actions.
+- **`byte` snippet renamed to `u8`.** vscode-vlang#551 established that
+  `byte` is no longer a type; `u8` is the current spelling. `byteptr` stays.
 
 ## v0.7.0
 
