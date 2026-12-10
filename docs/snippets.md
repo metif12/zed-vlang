@@ -51,7 +51,7 @@ title: Snippet reference
 | snippet.test.fn | test | Code snippet for a test function |
 | snippet.type | ty | Code snippet for 'type' definition |
 | snippet.type.bool | bool | Code snippet for Boolean |
-| snippet.type.byte | byte | Code snippet for Unsigned 8-bit Integer |
+| snippet.type.u8 | u8 | Code snippet for Unsigned 8-bit Integer |
 | snippet.type.byteptr | bptr | Code snippet for Byte* |
 | snippet.type.charptr | cptr | Code snippet for char* |
 | snippet.type.f32 | float32 | Code snippet for 32-bit FloatingPoint |
@@ -80,3 +80,15 @@ title: Snippet reference
 | snippet.veb.tmpl.for | vfor | Code snippet for veb template @for directive |
 | snippet.veb.tmpl.if | vif | Code snippet for veb template @if directive |
 | snippet.veb.tmpl.include | vinc | Code snippet for veb template @include directive |
+
+## VSS (ui2 stylesheet)
+
+`.vss` files are mapped to Zed's built-in CSS grammar by `languages/vss/config.toml`; 5 snippets live in `snippets/vss.json`:
+
+| Name | Prefix | Description |
+|---|---|---|
+| VSS Variable | @var | Declare a stylesheet variable |
+| VSS Light/Dark | lightdark | Light/dark variable blocks |
+| VSS Media Query | @media | Responsive media query |
+| VSS Container Query | @container | Container query |
+| VSS Rule | rule | Stylesheet rule |

@@ -1,0 +1,19 @@
+name = "VSS"
+# VSS (ui2 stylesheet) is CSS-shaped; there is no dedicated tree-sitter-vss.
+# Zed core already ships the CSS grammar, so reuse it rather than pinning a
+# duplicate (an extension grammar named `css` is ignored).
+grammar = "css"
+path_suffixes = ["vss"]
+line_comments = ["// "]
+block_comment = { start = "/*", prefix = "", end = "*/", tab_size = 1 }
+autoclose_before = ";:.,=}])>"
+brackets = [
+    { start = "{", end = "}", close = true, newline = true },
+    { start = "[", end = "]", close = true, newline = true },
+    { start = "(", end = ")", close = true, newline = true },
+    { start = "\"", end = "\"", close = true, newline = false, not_in = ["comment", "string"] },
+]
+# `@accent`, `@bg` variables; `#hex` colours; dashed property names.
+word_characters = ["@", "-", "#"]
+tab_size = 2
+hard_tabs = false

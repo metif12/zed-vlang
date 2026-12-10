@@ -1,7 +1,7 @@
 """Extension self-checks: manifests parse, snippets are well-formed with
 unique prefixes (one prefix, one snippet), README/docs code fences parse,
-docs links resolve, and every Tree-sitter node referenced by
-languages/v/*.scm exists in the pinned grammar's generated parser (Zed
+docs links resolve, and every Tree-sitter node referenced by a
+language's *.scm exists in its pinned grammar's generated parser (Zed
 builds from the grammar's checked-in src/parser.c and fails the whole
 language on one bad query).
 
@@ -28,17 +28,38 @@ def main() -> int:
     for key in ("id", "name", "version", "schema_version"):
         if key not in ext:
             fail(f"extension.toml: missing key {key!r}")
-    gram = ext.get("grammars", {}).get("v", {})
-    rev = gram.get("rev", "")
-    if not re.fullmatch(r"[0-9a-f]{40}", rev):
-        fail(f"extension.toml: grammars.v.rev must be a full 40-char SHA, got {rev!r}")
+    grammars = ext.get("grammars", {})
+    for key, gram in grammars.items():
+        rev = gram.get("rev", "")
+        if not re.fullmatch(r"[0-9a-f]{40}", rev):
+            fail(f"extension.toml: grammars.{key}.rev must be a full 40-char SHA, got {rev!r}")
     for rel in ext.get("snippets", []):
         if not (ROOT / rel).is_file():
             fail(f"extension.toml: snippet file missing: {rel}")
 
-    cfg = tomllib.loads((ROOT / "languages" / "v" / "config.toml").read_text(encoding="utf-8"))
-    if cfg.get("grammar") != "v":
-        fail("languages/v/config.toml: grammar must be 'v'")
+    # Grammars the extension relies on but does not pin: VSS uses Zed core's
+    # built-in CSS grammar (the CSS parser's wasm exports tree_sitter_css, so
+    # it cannot be registered under another name). Its queries are validated
+    # against the tree-sitter-css release they were written and measured
+    # against.
+    builtin_grammars = {
+        "css": "dda5cfc5722c429eaba1c910ca32c2c0c5bb1a3f",
+    }
+
+    configs: dict[str, dict] = {}
+    for lang_dir in sorted(p for p in (ROOT / "languages").iterdir() if p.is_dir()):
+        cfg_path = lang_dir / "config.toml"
+        if not cfg_path.is_file():
+            fail(f"languages/{lang_dir.name}: missing config.toml")
+            continue
+        lang_cfg = tomllib.loads(cfg_path.read_text(encoding="utf-8"))
+        configs[lang_dir.name] = lang_cfg
+        grammar_key = lang_cfg.get("grammar")
+        if grammar_key not in grammars and grammar_key not in builtin_grammars:
+            fail(f"languages/{lang_dir.name}/config.toml: grammar "
+                 f"{grammar_key!r} is not declared in extension.toml")
+
+    cfg = configs.get("v", {})
 
     # Every regex-valued key must compile, and `first_line_pattern` must both
     # match a real V shebang and reject a non-V one. A pattern that matches
@@ -68,16 +89,18 @@ def main() -> int:
     supported_queries = ["highlights", "brackets", "outline", "indents",
                          "injections", "overrides", "redactions", "runnables",
                          "debugger", "textobjects"]
-    lang_dir = ROOT / "languages" / "v"
-    present = [q for q in supported_queries if (lang_dir / f"{q}.scm").is_file()]
-    missing = [q for q in supported_queries if q not in present]
-    print(f"languages/v: {len(present)}/{len(supported_queries)} Zed query assets present")
-    if missing:
-        print(f"  not shipped: {', '.join(missing)}")
+    for lang in configs:
+        lang_dir = ROOT / "languages" / lang
+        present = [q for q in supported_queries if (lang_dir / f"{q}.scm").is_file()]
+        missing = [q for q in supported_queries if q not in present]
+        print(f"languages/{lang}: {len(present)}/{len(supported_queries)} Zed query assets present")
+        if missing:
+            print(f"  not shipped: {', '.join(missing)}")
 
     # overrides.scm only configures anything when something consumes its
     # scopes: `brackets[].not_in` or a `[overrides.<scope>]` table. Without a
     # consumer the file is inert (it shipped that way in 0.6.0).
+    lang_dir = ROOT / "languages" / "v"
     overrides_scm = lang_dir / "overrides.scm"
     if overrides_scm.is_file():
         scopes = set()
@@ -119,18 +142,28 @@ def main() -> int:
     if total == 0:
         fail("no snippets found")
 
-    if re.fullmatch(r"[0-9a-f]{40}", rev):
-        url = (
-            f"https://raw.githubusercontent.com/undivisible/tree-sitter-v/"
-            f"{rev}/src/node-types.json"
-        )
+    grammar_sources = {
+        "v": "https://raw.githubusercontent.com/undivisible/tree-sitter-v",
+        "css": "https://raw.githubusercontent.com/tree-sitter/tree-sitter-css",
+    }
+    for lang, lang_cfg in configs.items():
+        grammar_key = lang_cfg.get("grammar")
+        rev = (grammars.get(grammar_key, {}).get("rev")
+               or builtin_grammars.get(grammar_key, ""))
+        if not re.fullmatch(r"[0-9a-f]{40}", rev):
+            continue  # already reported above
+        source = grammar_sources.get(grammar_key)
+        if not source:
+            fail(f"scripts/check-extension.py: no node-types source for grammar {grammar_key!r}")
+            continue
+        url = f"{source}/{rev}/src/node-types.json"
         try:
             with urllib.request.urlopen(url, timeout=60) as resp:
                 node_types = {n["type"] for n in json.loads(resp.read().decode("utf-8"))}
         except Exception as e:  # noqa: BLE001 - report, don't crash CI
-            fail(f"could not fetch node-types.json at {rev[:12]}: {e}")
+            fail(f"could not fetch {grammar_key} node-types.json at {rev[:12]}: {e}")
             node_types = set()
-        for scm_path in sorted((ROOT / "languages" / "v").glob("*.scm")):
+        for scm_path in sorted((ROOT / "languages" / lang).glob("*.scm")):
             text = scm_path.read_text(encoding="utf-8")
             # Drop full-line `;` comments first (prose like "(task tags …)"
             # is not a node), then #predicates ((#eq? ...), (#match? ...),
@@ -143,9 +176,9 @@ def main() -> int:
             used = sorted(set(re.findall(r"\(([a-z_][a-z0-9_]*)(?=[\s)])", text)))
             bad = [u for u in used if u not in node_types]
             if bad and node_types:
-                fail(f"{scm_path.name}: unknown node types for pinned parser: {bad}")
+                fail(f"languages/{lang}/{scm_path.name}: unknown node types for pinned {grammar_key} parser: {bad}")
             else:
-                print(f"{scm_path.name}: {len(used)} named nodes, all known")
+                print(f"languages/{lang}/{scm_path.name}: {len(used)} named nodes, all known")
 
     md_files = [ROOT / "README.md"] + sorted((ROOT / "docs").glob("*.md"))
     fence = re.compile(r"```(\w+)\n(.*?)```", re.S)

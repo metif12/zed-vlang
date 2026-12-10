@@ -3,6 +3,32 @@
 All notable changes, per release tag. Untagged work sits under
 `Unreleased`.
 
+## Unreleased
+
+- **VLS settings docs refreshed to the current schema.** `vls.schema.json`
+  now documents twelve top-level settings (`defines`, `inlayHints`,
+  `diagnostics`, `semanticTokens`, `callHierarchy`, `codeLens`, `inspections`,
+  `codeActions`, `coverageDirectory`, `presentation`, `vdocindex`,
+  `ownership`); `inlayHints` is a plain boolean. The README, the install guide
+  and the `src/lib.rs` comment no longer claim VLS reads only two booleans.
+  `coverageDirectory` is documented again: VLS's configuration reads it for
+  the generate-test code actions.
+- **`byte` snippet renamed to `u8`.** vscode-vlang#551 established that
+  `byte` is no longer a type; `u8` is the current spelling. `byteptr` stays.
+- **VSS (ui2 stylesheet) language support.** `.vss` files get their own
+  language id, backed by Zed's built-in CSS grammar (queries validated
+  against tree-sitter-css v0.25.0),
+  with CSS-style highlighting, VSS `@variable` and `light`/`dark` captures,
+  brackets, indents, and the 5 snippets from vscode-vlang#638. Measured on
+  upstream's fixtures: rules and declarations parse, with ERROR nodes around
+  `@variable` uses (there is no tree-sitter-vss).
+- **Upstream checks recorded.** V 0.5.2 rejects `byte(1)` but accepts
+  `i32(2)`, so the snippet rename is not cosmetic; tree-sitter-v has no
+  `i32`/`byte` tokens, so no highlight change follows. VLS's reference lens
+  uses `vls.pickReferences` when the client supports `window/showDocument`,
+  which Zed advertises and handles - the visible click flow still needs a
+  GUI check.
+
 ## v0.7.0
 
 Released 2026-10-17.

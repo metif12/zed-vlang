@@ -59,6 +59,13 @@ Run buttons, and a docs site. `lv37/zed-v` ships none of those.
 - `(match_expression) @indent`, matching `v fmt`'s two-level match-arm
   indentation (arms sit at +2 relative to the enclosing block body).
 - `redactions.scm`, one of the ten loadable query assets, previously absent.
+- VSS (`.vss`, ui2 stylesheet) language support, reusing Zed's built-in CSS
+  grammar (queries validated against tree-sitter-css v0.25.0) under its own
+  language id. **measured**
+  on vscode-vlang's `sample.vss` / `realworld.vss`: 9 / 23 ERROR nodes over
+  140 / 147 lines, concentrated on `@variable` uses; VSS variables are
+  captured with `(at_keyword) @variable`, and `prop: @var` loses the
+  property name to an ERROR node. No tree-sitter-vss grammar exists.
 
 ## Next, cheapest first
 
@@ -134,10 +141,10 @@ Run buttons, and a docs site. `lv37/zed-v` ships none of those.
   the functions a coverage run never entered, which needs their coverage
   state plumbed into the action — there is no equivalent input here. A
   slash command would not fix this either; the V command still does not exist.
-  Note there is also nothing to plumb *from*: **measured** — the pinned VLS
-  has no coverage code at all, so its coverage state cannot be queried even
-  if a V shipped the flag. Upstream's coverage UI is its own extension
-  running `v cover`, not a language-server capability.
+  Note the coverage side now exists in VLS: `coverageDirectory` is in its
+  configuration schema and the generate-test actions read it. What is still
+  missing is the V command that writes tests. Upstream's coverage UI is its
+  own extension running `v cover`.
 - **A settings UI for `vls.inlayHints` / `vls.diagnostics`** — needs
   `zed_extension_api` 0.8.0, which is in Zed's tree but `publish = false`.
   The push half already ships; only the schema half is missing.
@@ -149,6 +156,10 @@ Run buttons, and a docs site. `lv37/zed-v` ships none of those.
 - Playground sharing: endpoint is `POST <playgroundRoot>/share`
   (multipart `code` field, JSON `{hash}` back), but the round-trip is
   unmeasured — no task until one live run confirms the shape.
+- **Full-fidelity VSS highlighting**: needs a tree-sitter-vss grammar. The
+  CSS reuse handles rules, selectors, declarations, colours and strings, but
+  every `@variable` use is an ERROR node and `prop: @var` swallows the
+  property name (measured above). No VSS grammar exists as of 2026-12.
 - VLS 0.3: builds only with era-pinned V and needs `VLS_V_COMMAND`;
   stay on 0.0.3 with current V (see `docs/troubleshooting.md`).
 
@@ -203,3 +214,17 @@ they are recorded to stop the next person paying it twice.
   `invalid character`. Use `cmd /c "v fmt - < file"` when testing. Zed
   spawns the process directly and is unaffected; this only matters for
   humans reproducing the formatter in a terminal.
+- **`byte` is not a type, `i32` is, and neither needs a Tree-sitter change.**
+  **measured** — V 0.5.2 rejects `byte(1)` ("unknown function: byte") while
+  `i32(2)` compiles, so vscode-vlang#551 is right upstream. But tree-sitter-v
+  has no `i32` or `byte` token at all (grammar.js and node-types.json), so
+  there is no keyword capture to add or remove: type positions are
+  `type_identifier` (@type) and casts are ordinary calls. The portable half
+  was the snippet rename.
+- **Reference CodeLens can open in Zed.** **in Zed** — VLS sends
+  `vls.pickReferences` when the client supports `window/showDocument`
+  (`reference_lens.v`); Zed advertises
+  `ShowDocumentClientCapabilities { support: true }`
+  (`crates/lsp/src/lsp.rs`) and handles `LanguageServerShowDocument`
+  (`crates/project/src/project.rs`). Whether a lens click visibly works is
+  still a GUI check.

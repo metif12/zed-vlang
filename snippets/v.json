@@ -311,10 +311,10 @@
 		],
 		"description": "Code snippet for Boolean"
 	},
-	"snippet.type.byte": {
-		"prefix": "byte",
+	"snippet.type.u8": {
+		"prefix": "u8",
 		"body": [
-			"byte"
+			"u8"
 		],
 		"description": "Code snippet for Unsigned 8-bit Integer"
 	},

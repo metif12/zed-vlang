@@ -58,14 +58,22 @@ under a `vls` key. The extension forwards `language_servers.vls.settings`
 verbatim via `language_server_workspace_configuration`. Both the flat and
 the nested shapes are accepted.
 
-Top-level keys:
+Top-level keys (VLS's `vls.schema.json` is the source of truth, with
+descriptions in its `docs/feature-settings.md`):
 
-- `inlayHints` — show inlay type hints for inferred types
-  (`variableTypes`, `parameterNames` as nested booleans)
-- `diagnostics` — run live compile-time diagnostics while editing
-- `defines` — compile-time defines, e.g. `["-d", "flag"]`
-- `coverageDirectory` — directory a `v -coverage` run recorded into;
-  VLS reads it to offer "Generate test" code actions
+- `inlayHints` (boolean, default true) — show inlay type and parameter hints
+- `diagnostics` (boolean, default true) — run live compile-time diagnostics
+- `defines` (string array) — compile-time defines, e.g. `["-d", "flag"]`
+- `semanticTokens` (`full` | `syntax` | `none`) — semantic-token detail
+- `callHierarchy` — `{ incoming, outgoing }` booleans
+- `codeLens` — `{ enabled, run, tests }` booleans
+- `inspections` — unused parameter, variable and import checks, plus mutable receivers
+- `codeActions` — per-action switches (make public, generate constructor, …)
+- `presentation` — extra hints and navigation lenses (references, implementations, …)
+- `vdocindex` — VDocIndex documentation index options
+- `ownership` (boolean, default false) — run compiler checks with `-ownership`
+- `coverageDirectory` — directory a `v -coverage` run recorded into; the
+  generate-test code actions read it to tell which functions are untested
 
 Set them under `language_servers`, in your `settings.json`:
 
@@ -76,9 +84,7 @@ Set them under `language_servers`, in your `settings.json`:
       "settings": {
         "vls": {
           "inlayHints": true,
-          "diagnostics": true,
-          "defines": [],
-          "coverageDirectory": ""
+          "diagnostics": true
         }
       }
     }
