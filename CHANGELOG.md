@@ -3,6 +3,17 @@
 All notable changes, per release tag. Untagged work sits under
 `Unreleased`.
 
+## Unreleased
+
+- **VLS settings docs refreshed to the current schema.** `vls.schema.json`
+  now documents twelve top-level settings (`defines`, `inlayHints`,
+  `diagnostics`, `semanticTokens`, `callHierarchy`, `codeLens`, `inspections`,
+  `codeActions`, `coverageDirectory`, `presentation`, `vdocindex`,
+  `ownership`); `inlayHints` is a plain boolean. The README, the install guide
+  and the `src/lib.rs` comment no longer claim VLS reads only two booleans.
+  `coverageDirectory` is documented again: VLS's configuration reads it for
+  the generate-test code actions.
+
 ## v0.7.0
 
 Released 2026-10-17.

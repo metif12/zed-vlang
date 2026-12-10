@@ -89,11 +89,13 @@ If the install fails, the log names the exact cause; see
   † VLS advertises document formatting but answers with no edits for every
   input (measured directly over LSP), so formatting goes through Zed's
   external formatter — see the settings block below, verified working.
-  Settings are configurable through `language_servers.vls.settings`:
-  `vls.inlayHints` (with `variableTypes` and `parameterNames`),
-  `vls.diagnostics`, `vls.defines` and `vls.coverageDirectory`;
-  `docs/install.md` has the shape. A project may also set these in a
-  `vls.json` next to its `v.mod` (project tier), which VLS reads itself.
+  Settings are configurable through `language_servers.vls.settings` (the
+  `vls` object): `inlayHints`, `diagnostics`, `defines`, `semanticTokens`,
+  `callHierarchy`, `codeLens`, `inspections`, `codeActions`, `presentation`,
+  `vdocindex`, `ownership` and `coverageDirectory`; VLS's `vls.schema.json`
+  documents each one and `docs/install.md` has the shape. A project may also
+  set these in a `vls.json` next to its `v.mod` (project tier), which VLS
+  reads itself.
 - **Snippets**: 71 snippets in one set — the 59-snippet V set (functions,
   structs, matches, error handling, tests, numeric types) plus 12 `veb`
   web-framework snippets (`vapp`, `vget`, `vpst`, …), synced with upstream

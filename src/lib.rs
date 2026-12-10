@@ -72,26 +72,28 @@ fn completion_label(completion: zed::lsp::Completion) -> Option<zed::CodeLabel> 
     })
 }
 
-// VLS reads exactly two settings, both booleans, from the pushed
-// `workspace/didChangeConfiguration`. Verified by reading the pinned fork's
-// decoder (`resolve_workspace_settings` in its `handlers.v`) and by driving the
-// live server: `{"settings":{"vls":{"inlayHints":false}}}` drops the inlay-hint
-// count from 1 to 0.
+// VLS reads its settings from the pushed `workspace/didChangeConfiguration`
+// under a `vls` key. The current schema documents twelve top-level settings
+// (`vls.schema.json`): `defines`, `inlayHints`, `diagnostics`,
+// `semanticTokens`, `callHierarchy`, `codeLens`, `inspections`, `codeActions`,
+// `coverageDirectory`, `presentation`, `vdocindex` and `ownership`.
+// `inlayHints` is a plain boolean. Measured on the live server:
+// `{"settings":{"vls":{"inlayHints":false}}}` drops the inlay-hint count from
+// 1 to 0 and `{"inlayHints":true}` brings it back, so the payload reaches the
+// server.
 //
-// Two corrections to earlier documentation, both measured:
-//   * There is no `coverageDirectory` setting. It is silently ignored.
-//   * The JSON key is camelCase `inlayHints`, not the snake_case `inlay_hints`
-//     used in V's struct field. The snake_case spelling is ignored.
+// The JSON key is camelCase `inlayHints`, not the snake_case `inlay_hints`
+// used in V's struct field. The snake_case spelling is ignored.
 //
 // The shape to put under `language_servers.vls.settings` is therefore:
 //
 //   { "vls": { "inlayHints": false, "diagnostics": true } }
 //
-// A JSON Schema for this is deliberately NOT shipped: Zed's
+// A JSON Schema for this is deliberately NOT shipped by the extension: Zed's
 // `language_server_workspace_configuration_schema` hook exists in the 0.8.0
-// WIT but not in the published 0.7.0 Rust trait, so the extension cannot
-// declare one until 0.8.0 ships. Until then users write these two keys by
-// hand, as docs/index.md explains.
+// WIT but not in the published 0.7.0 Rust trait this extension builds against,
+// so the extension cannot declare one yet. Until it can, users write the keys
+// by hand, as docs/install.md explains.
 impl zed::Extension for VlangExtension {
     fn new() -> Self {
         Self
