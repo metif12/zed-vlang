@@ -59,6 +59,12 @@ Run buttons, and a docs site. `lv37/zed-v` ships none of those.
 - `(match_expression) @indent`, matching `v fmt`'s two-level match-arm
   indentation (arms sit at +2 relative to the enclosing block body).
 - `redactions.scm`, one of the ten loadable query assets, previously absent.
+- VSS (`.vss`, ui2 stylesheet) language support, reusing the pinned CSS
+  grammar (tree-sitter-css v0.25.0) under its own language id. **measured**
+  on vscode-vlang's `sample.vss` / `realworld.vss`: 9 / 23 ERROR nodes over
+  140 / 147 lines, concentrated on `@variable` uses; VSS variables are
+  captured with `(at_keyword) @variable`, and `prop: @var` loses the
+  property name to an ERROR node. No tree-sitter-vss grammar exists.
 
 ## Next, cheapest first
 
@@ -149,6 +155,10 @@ Run buttons, and a docs site. `lv37/zed-v` ships none of those.
 - Playground sharing: endpoint is `POST <playgroundRoot>/share`
   (multipart `code` field, JSON `{hash}` back), but the round-trip is
   unmeasured — no task until one live run confirms the shape.
+- **Full-fidelity VSS highlighting**: needs a tree-sitter-vss grammar. The
+  CSS reuse handles rules, selectors, declarations, colours and strings, but
+  every `@variable` use is an ERROR node and `prop: @var` swallows the
+  property name (measured above). No VSS grammar exists as of 2026-12.
 - VLS 0.3: builds only with era-pinned V and needs `VLS_V_COMMAND`;
   stay on 0.0.3 with current V (see `docs/troubleshooting.md`).
 

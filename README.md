@@ -96,11 +96,15 @@ If the install fails, the log names the exact cause; see
   documents each one and `docs/install.md` has the shape. A project may also
   set these in a `vls.json` next to its `v.mod` (project tier), which VLS
   reads itself.
-- **Snippets**: 71 snippets in one set — the 59-snippet V set (functions,
+- **Snippets**: 71 V snippets in `v.json` — the 59-snippet V set (functions,
   structs, matches, error handling, tests, numeric types) plus 12 `veb`
   web-framework snippets (`vapp`, `vget`, `vpst`, …), synced with upstream
-  (kept in a single `v.json` because Zed matches snippet files by language
-  name).
+  (kept in a single file because Zed matches snippet files by language
+  name) — and 5 VSS snippets in `vss.json`.
+- **VSS**: `.vss` (ui2 stylesheet) files open with their own language id,
+  backed by the pinned CSS grammar: CSS-style highlighting plus VSS
+  `@variables` and `light`/`dark` blocks, brackets, indents and the upstream
+  VSS snippets. VSS is CSS-shaped, not V, so it gets no VLS integration.
 - **Tasks**: extensions cannot ship tasks in Zed, so add these to your
   project's `.zed/tasks.json` (run with `task: spawn`). This mirrors the
   `V: Build` / `V: Run` / `V: Test` tasks of `vscode-vlang`.

@@ -80,3 +80,15 @@ title: Snippet reference
 | snippet.veb.tmpl.for | vfor | Code snippet for veb template @for directive |
 | snippet.veb.tmpl.if | vif | Code snippet for veb template @if directive |
 | snippet.veb.tmpl.include | vinc | Code snippet for veb template @include directive |
+
+## VSS (ui2 stylesheet)
+
+`.vss` files are mapped to the pinned CSS grammar by `languages/vss/config.toml`; 5 snippets live in `snippets/vss.json`:
+
+| Name | Prefix | Description |
+|---|---|---|
+| VSS Variable | @var | Declare a stylesheet variable |
+| VSS Light/Dark | lightdark | Light/dark variable blocks |
+| VSS Media Query | @media | Responsive media query |
+| VSS Container Query | @container | Container query |
+| VSS Rule | rule | Stylesheet rule |
