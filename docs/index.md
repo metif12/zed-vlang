@@ -24,7 +24,8 @@ integration, snippets and task presets for the
 
 ### Highlighting
 
-Tree-sitter grammar with brackets, outline symbols and auto-indent.
+Tree-sitter grammar with brackets, outline symbols and auto-indent. Tracks
+modern V: `@[attributes]`, `[T]` generics, `!` results and contracts.
 
 </div>
 
@@ -97,9 +98,12 @@ with fixed descriptions and richer tab stops.
   maintained [`tree-sitter-v`](https://github.com/undivisible/tree-sitter-v)
   grammar: syntax highlighting, bracket matching, outline symbols,
   auto-indent, and inline Run buttons on `fn main` and `fn test_*`.
-  Contract clauses (`requires`/`ensures`, with `result` in `ensures`) and
-  recent V syntax (`i128`/`u128`, `spawn`, `nil`, `atomic`/`volatile`,
-  `$match`) are parsed and highlighted.
+  The grammar tracks modern V: contract clauses (`requires`/`ensures`, with
+  `result` in `ensures`), `@[...]` attributes, `[T]` generic parameters with
+  constraints, `!` propagation and `!T` result types, `**`/`**=`, named sum
+  type variants, anonymous struct/union types, inline field modifiers,
+  keyword field names, select send branches, unnamed receivers and
+  `[3]int[1, 2, 3]` typed fixed-array literals.
 - **VSS**: `.vss` (ui2 stylesheet) files open with their own language id,
   using Zed's built-in CSS grammar: CSS-style highlighting plus VSS
   `@variables` and `light`/`dark` blocks, brackets, indents and 5 snippets.
@@ -114,7 +118,10 @@ with fixed descriptions and richer tab stops.
   `vls.runTests`), document formatting, folding ranges\* and semantic
   tokens. Go-to-definition and rename additionally need V's V1
   compatibility compiler (`make` on `PATH`). VLS is resolved from `PATH`
-  (`v ls --install`); there is no managed download.
+  (`v ls --install`); there is no managed download. Two MCP context servers
+  are also offered (`vls --mcp` and `v mcp serve`); raise
+  `context_server_timeout` if they exceed Zed's 60 s default on a large
+  workspace.
 - **Snippets**: 80 V prefixes (`fn`, `fnc`, `fng`, `for`, `stru`, `strug`, `vapp`, …) and 5
   VSS snippets with working tab stops.
 - **Formal verification**: `requires`/`ensures` contracts highlight and have
