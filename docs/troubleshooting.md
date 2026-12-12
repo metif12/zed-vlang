@@ -259,3 +259,27 @@ cargo +1.95.0 build --release --target wasm32-wasip2
 `wasm32-wasip1` is not a substitute: it produces a core module, and Zed
 expects a component (`attempted to parse a wasm module with a component
 parser`).
+
+## MCP context servers time out on a large workspace
+
+```text
+cancelled csp request task for "initialize" id 0 which took over 60s
+v context server failed to start: Context server request timeout
+vls context server failed to start: Context server request timeout
+```
+
+Both optional MCP context servers do work: measured in a small directory,
+`v mcp serve --read-only` answers `initialize` and `vls --mcp` answers
+too. Zed's default MCP request timeout is 60 seconds
+(`context_server_timeout`, default 60), and indexing a large workspace can
+exceed it. Raise it in your `settings.json`:
+
+```json
+{
+  "context_server_timeout": 300
+}
+```
+
+The VLS language server and syntax highlighting do not depend on these
+context servers; they are the agent-facing `v mcp serve` and `vls --mcp`
+endpoints only.
