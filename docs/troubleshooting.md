@@ -234,3 +234,28 @@ PATH`, install VLS with the toolchain (`v ls --install`) and launch
 Zed from a shell where `vls` resolves, so the extension inherits that
 `PATH`. A custom build is respected as long as its `vls` is first on
 `PATH`.
+
+## Dev extension fails to instantiate: WASI version mismatch
+
+Building the extension with the newest Rust can produce a wasm component
+that Zed refuses to load:
+
+```text
+failed to instantiate wasm extension: component imports instance
+`wasi:cli/exit@0.2.12`, but a matching implementation was not found in the
+linker: instance export `exit-with-code` has the wrong type: function
+implementation is missing
+```
+
+Zed 1.13.2 implements WASI 0.2.6; Rust 1.100's `wasm32-wasip2` std imports
+WASI 0.2.12. Build with the Rust version Zed 1.13.2 pins in its own
+`rust-toolchain.toml` (1.95.0):
+
+```sh
+rustup toolchain install 1.95.0 --profile minimal --target wasm32-wasip2
+cargo +1.95.0 build --release --target wasm32-wasip2
+```
+
+`wasm32-wasip1` is not a substitute: it produces a core module, and Zed
+expects a component (`attempted to parse a wasm module with a component
+parser`).
