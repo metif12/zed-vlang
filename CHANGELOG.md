@@ -10,7 +10,7 @@ All notable changes, per release tag. Untagged work sits under
   the whole V language with `Invalid node type` at that line. Quote autoclosing
   is still configured by the `brackets` table in `languages/v/config.toml`.
 - **V function contracts and recent V syntax are highlighted.** The V grammar
-  pin moves to `metif12/tree-sitter-v@dc9a2b7` (proposed upstream as
+  pin moves to `metif12/tree-sitter-v@cf0ffd0` (proposed upstream as
   `undivisible/tree-sitter-v#1`) and adds `requires`/`ensures` contract
   clauses, `i128`/`u128`, `spawn`, `nil`, `atomic`/`volatile` types and
   `$match`. Contract keywords capture as `@keyword`; a contract-qualified
