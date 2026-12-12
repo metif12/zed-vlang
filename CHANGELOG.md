@@ -5,6 +5,10 @@ All notable changes, per release tag. Untagged work sits under
 
 ## Unreleased
 
+- **`brackets.scm` no longer lists `"` as a bracket pair.** The V grammar has no
+  `"` node (string delimiters are external tokens), so Zed 1.13.2 failed to load
+  the whole V language with `Invalid node type` at that line. Quote autoclosing
+  is still configured by the `brackets` table in `languages/v/config.toml`.
 - **V function contracts and recent V syntax are highlighted.** The V grammar
   pin moves to `metif12/tree-sitter-v@dc9a2b7` (proposed upstream as
   `undivisible/tree-sitter-v#1`) and adds `requires`/`ensures` contract
