@@ -41,7 +41,15 @@ symbols, call hierarchy and code actions — read off the live server.
 
 ### Snippets
 
-71 V prefixes plus 5 VSS snippets with working tab stops, synced with upstream.
+77 V prefixes plus 5 VSS snippets with working tab stops, synced with upstream.
+
+</div>
+
+<div class="card" markdown="1">
+
+### Verification
+
+`requires`/`ensures` contracts highlight and have snippets; `v verify` tasks ship in the README.
 
 </div>
 
@@ -57,7 +65,7 @@ Inline Run on `fn main` and `fn test_*`, wired to tagged tasks.
 
 ### Tasks
 
-Copy-paste run/build/test/check/vet/fmt/prod tasks for your project.
+Copy-paste run/build/test/check/vet/fmt/prod/verify tasks for your project.
 
 </div>
 
@@ -67,8 +75,9 @@ Ported from the feature set of
 [`vscode-vlang`](https://github.com/vlang/vscode-vlang): the same
 Tree-sitter-backed highlighting ideas, the same VLS-first approach to
 completion/diagnostics/code actions, and the same (superset) snippet set —
-our 71 V snippets cover all 54 upstream ones plus the 12 `veb` snippets from
-upstream PR #608, and the VSS language adds upstream's 5 `.vss` snippets,
+our 77 V snippets cover all 59 upstream ones, the 12 `veb` snippets from
+upstream PR #608 and 6 V-master additions (`fnc`, `req`, `ens`, `sp`,
+`int128`, `uint128`), and the VSS language adds upstream's 5 `.vss` snippets,
 with fixed descriptions and richer tab stops.
 
 ## Contents
@@ -76,7 +85,7 @@ with fixed descriptions and richer tab stops.
 - [Install](./install.md) — requirements, dev-extension install, verify checklist
 - [Troubleshooting](./troubleshooting.md) — every known install failure, verbatim
 - [Snippet reference](./snippets.md) — all V and VSS snippets with prefixes
-- [Working with tests](./tests.md) — test/source toggle, skeletons, coverage, c2v
+- [Working with tests](./tests.md) — test/source toggle, skeletons, coverage, c2v, verification
 - [Why the Rust shim stays](./why-rust-shim.md) — why a full-V port is not possible today
 - [Why managed-first](./why-path-only.md) — rationale, and what icons would cost
 - [Changelog](https://github.com/metif12/zed-vlang/blob/main/CHANGELOG.md) — what each release changed
@@ -87,6 +96,9 @@ with fixed descriptions and richer tab stops.
   maintained [`tree-sitter-v`](https://github.com/undivisible/tree-sitter-v)
   grammar: syntax highlighting, bracket matching, outline symbols,
   auto-indent, and inline Run buttons on `fn main` and `fn test_*`.
+  Contract clauses (`requires`/`ensures`, with `result` in `ensures`) and
+  recent V syntax (`i128`/`u128`, `spawn`, `nil`, `atomic`/`volatile`,
+  `$match`) are parsed and highlighted.
 - **VSS**: `.vss` (ui2 stylesheet) files open with their own language id,
   using Zed's built-in CSS grammar: CSS-style highlighting plus VSS
   `@variables` and `light`/`dark` blocks, brackets, indents and 5 snippets.
@@ -102,9 +114,14 @@ with fixed descriptions and richer tab stops.
   tokens. Go-to-definition and rename additionally need V's V1
   compatibility compiler (`make` on `PATH`). VLS is resolved from `PATH`
   (`v ls --install`); there is no managed download.
-- **Snippets**: 71 V prefixes (`fn`, `for`, `stru`, `vapp`, …) and 5 VSS
-  snippets with working tab stops.
-- **Tasks**: copy-paste `.zed/tasks.json` for run/build/test/fmt plus a
+- **Snippets**: 77 V prefixes (`fn`, `fnc`, `for`, `stru`, `vapp`, …) and 5
+  VSS snippets with working tab stops.
+- **Formal verification**: `requires`/`ensures` contracts highlight and have
+  snippets (`fnc`, `req`, `ens`); the task list adds `v verify` for a file or
+  the workspace. Contracts are a V master feature (December 2026), so
+  `v help verify` decides whether your toolchain has them. Z3 is the default
+  solver, cvc5 is optional.
+- **Tasks**: copy-paste `.zed/tasks.json` for run/build/test/fmt/verify plus a
   one-time c2v install
   ([README](https://github.com/metif12/zed-vlang#what-you-get)).
 

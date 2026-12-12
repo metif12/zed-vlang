@@ -38,6 +38,11 @@ Verified end-to-end on V 0.5.2 + VLS 0.0.3 (from `v ls --install`).
 `v ls` has shipped since V 0.3.1. The extension is version-agnostic: it
 resolves `vls` on `PATH` and speaks LSP stdio.
 
+Formal verification (`requires`/`ensures` contracts and `v verify`) needs a
+V that ships it — a master feature from December 2026, not in V 0.5.3 — plus
+an SMT solver (Z3 by default, cvc5 optional). The workflow is documented in
+[tests.md](./tests.md#formal-verification).
+
 - Rust with the wasm targets, so Zed can compile the extension:
 
   ```sh
