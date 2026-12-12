@@ -64,7 +64,10 @@ If the install fails, the log names the exact cause; see
   maintained [`tree-sitter-v`](https://github.com/undivisible/tree-sitter-v)
   grammar: syntax highlighting, bracket matching, outline symbols,
   auto-indent, and inline Run buttons on `fn main` and `fn test_*`
-  (via `runnables.scm`, wired to the tagged tasks below). Extensionless
+  (via `runnables.scm`, wired to the tagged tasks below). The grammar tracks
+  modern V: `@[...]` attributes, `[T]` generic parameters with constraints,
+  `!` result propagation and `!T` result types, and `requires`/`ensures`
+  contracts. Extensionless
   scripts with a V shebang (`#!/usr/bin/env v`, `#!/usr/bin/v`,
   `#!/usr/bin/env -S v run`) are recognised too. `/* */` block comments work
   alongside `//`. Literals are redacted while you screen share or record.
@@ -96,10 +99,11 @@ If the install fails, the log names the exact cause; see
   documents each one and `docs/install.md` has the shape. A project may also
   set these in a `vls.json` next to its `v.mod` (project tier), which VLS
   reads itself.
-- **Snippets**: 77 V snippets in `v.json` — the 59-snippet V set (functions,
+- **Snippets**: 80 V snippets in `v.json` — the 59-snippet V set (functions,
   structs, matches, error handling, tests, numeric types) plus 12 `veb`
-  web-framework snippets (`vapp`, `vget`, `vpst`, …) and 6 V-master
-  additions (`fnc`, `req`, `ens`, `sp`, `int128`, `uint128`), synced with
+  web-framework snippets (`vapp`, `vget`, `vpst`, …) and 9 V-master
+  additions (`fnc`, `req`, `ens`, `sp`, `int128`, `uint128`, `fng`, `strug`,
+  `attr`), synced with
   upstream (kept in a single file because Zed matches snippet files by
   language name) — and 5 VSS snippets in `vss.json`.
 - **VSS**: `.vss` (ui2 stylesheet) files open with their own language id,

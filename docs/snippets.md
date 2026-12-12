@@ -5,11 +5,12 @@ title: Snippet reference
 
 # Snippet reference
 
-77 snippets in snippets/v.json (scope dropped, first prefix kept from the VS Code originals; the 12 veb web-framework snippets from upstream PR 608 and the 6 V-master additions live in the same file because Zed matches snippet files by language name).
+80 snippets in snippets/v.json (scope dropped, first prefix kept from the VS Code originals; the 12 veb web-framework snippets from upstream PR 608 and the 9 V-master additions live in the same file because Zed matches snippet files by language name).
 
 | Name | Prefix | Description |
 |---|---|---|
 | snippet.assert | as | Code snippet for testing 'assert' |
+| snippet.attribute | attr | Code snippet for an attribute list |
 | snippet.break | br | Code snippet for 'break' |
 | snippet.const | co | Code snippet for 'const' |
 | snippet.const.multiply | cons | Code snippet for a group of 'const' declarations |
@@ -24,6 +25,7 @@ title: Snippet reference
 | snippet.fn.contract | fnc | Code snippet for a function with requires/ensures contracts |
 | snippet.fn.eprint | epr | Code snippet for standard based function 'eprint' |
 | snippet.fn.eprintln | eprl | Code snippet for standard based function 'eprintln' |
+| snippet.fn.generic | fng | Code snippet for a generic function |
 | snippet.fn.init | finit | Code snippet for 'init' function |
 | snippet.fn.main | fmain | Code snippet for 'main' function |
 | snippet.fn.print | pr | Code snippet for standard based function 'print' |
@@ -52,6 +54,7 @@ title: Snippet reference
 | snippet.return | ret | Code snippet for 'return' |
 | snippet.spawn | sp | Code snippet for concurrency 'spawn' |
 | snippet.struct | stru | Code snippet for 'struct' |
+| snippet.struct.generic | strug | Code snippet for a generic struct |
 | snippet.test.fn | test | Code snippet for a test function |
 | snippet.type | ty | Code snippet for 'type' definition |
 | snippet.type.bool | bool | Code snippet for Boolean |
