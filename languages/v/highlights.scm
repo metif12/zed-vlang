@@ -22,6 +22,15 @@
 (type_identifier) @type
 (pointer_type) @type
 (array_type) @type
+(contract_qualified_type) @type
+(atomic_type) @type
+(volatile_type) @type
+(shared_type) @type
+(thread_type) @type
+
+(requires_keyword) @keyword
+(ensures_keyword) @keyword
+(nil) @constant.builtin
 
 (field_identifier) @property
 (selector_expression
@@ -47,9 +56,12 @@
  "for"
  "$for"
  "go"
+ "spawn"
  "goto"
  "if"
  "$if"
+ "$match"
+ "$else"
  "import"
  "in"
  "!in"

@@ -96,11 +96,12 @@ If the install fails, the log names the exact cause; see
   documents each one and `docs/install.md` has the shape. A project may also
   set these in a `vls.json` next to its `v.mod` (project tier), which VLS
   reads itself.
-- **Snippets**: 71 V snippets in `v.json` — the 59-snippet V set (functions,
+- **Snippets**: 77 V snippets in `v.json` — the 59-snippet V set (functions,
   structs, matches, error handling, tests, numeric types) plus 12 `veb`
-  web-framework snippets (`vapp`, `vget`, `vpst`, …), synced with upstream
-  (kept in a single file because Zed matches snippet files by language
-  name) — and 5 VSS snippets in `vss.json`.
+  web-framework snippets (`vapp`, `vget`, `vpst`, …) and 6 V-master
+  additions (`fnc`, `req`, `ens`, `sp`, `int128`, `uint128`), synced with
+  upstream (kept in a single file because Zed matches snippet files by
+  language name) — and 5 VSS snippets in `vss.json`.
 - **VSS**: `.vss` (ui2 stylesheet) files open with their own language id,
   backed by Zed's built-in CSS grammar: CSS-style highlighting plus VSS
   `@variables` and `light`/`dark` blocks, brackets, indents and the upstream
@@ -121,6 +122,41 @@ Two tasks depend on your V being able to compile and format: `V: format
 current file` runs `v fmt -w`, and the external formatter below runs
 `v fmt -`. Check `v fmt -w somefile.v` in a terminal first if either is a
 no-op — `docs/troubleshooting.md` has the measured failure modes.
+
+## Formal verification
+
+V checks function contracts written in the signature: `requires`
+preconditions and `ensures` postconditions, where `result` is bound to the
+return value. The C backend also enforces them at runtime, and `v verify`
+proves them with an SMT solver:
+
+```v
+fn maximum(a u32, b u32) u32
+requires
+	a > 0
+	b > 0
+ensures
+	result >= a
+	result >= b
+{
+	return if a >= b { a } else { b }
+}
+```
+
+`v verify file.v` uses Z3 by default (override the binary with
+`--solver PATH`); cvc5 is selected with `--solver-kind cvc5`. Verification
+is experimental and partial: it covers loop-free functions with immutable
+value parameters and a subset of expressions. Exit code `3` means partial
+coverage (some functions were skipped and listed with reasons);
+`--allow-skips` accepts that. Contracts are a V master feature (December
+2026) and are not in V 0.5.3, so check that your toolchain has them:
+
+```sh
+v help verify
+```
+
+The task array below includes `V: verify current file` and `V: verify
+workspace`. The solver is an external dependency, like the C toolchain.
 
 ## Formatting
 
@@ -214,6 +250,20 @@ v fmt - < main.v               # any POSIX shell
     "save": "all"
   },
   {
+    "label": "V: verify current file",
+    "command": "v",
+    "args": ["verify", "$ZED_FILE"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "current"
+  },
+  {
+    "label": "V: verify workspace",
+    "command": "v",
+    "args": ["verify", "."],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all"
+  },
+  {
     "label": "V: emit C from current file",
     "command": "v",
     "args": ["-o", "out.c", "$ZED_FILE"],
@@ -278,7 +328,8 @@ before running.
 Only `V: check workspace` runs without a C toolchain (`v -check`
 exit 0 on a bare install); the rest need working tcc/gcc like any V
 build. The set mirrors upstream's task enum
-(`build/run/test/prod/check/vet/fmt`).
+(`build/run/test/prod/check/vet/fmt`), plus the `verify` tasks, which
+have no upstream equivalent yet.
 
 ## License
 
