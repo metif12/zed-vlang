@@ -9,5 +9,4 @@
   (c_string_literal)
   (int_literal)
   (float_literal)
-  (imaginary_literal)
 ] @redact

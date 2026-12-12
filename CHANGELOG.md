@@ -3,6 +3,27 @@
 All notable changes, per release tag. Untagged work sits under
 `Unreleased`.
 
+## Unreleased
+
+- **V function contracts and recent V syntax are highlighted.** The V grammar
+  pin moves to `metif12/tree-sitter-v@79f87eb` (proposed upstream as
+  `undivisible/tree-sitter-v#1`) and adds `requires`/`ensures` contract
+  clauses, `i128`/`u128`, `spawn`, `nil`, `atomic`/`volatile` types and
+  `$match`. Contract keywords capture as `@keyword`; a contract-qualified
+  return type such as `ensures.Time` still parses as a type.
+- **`imaginary_literal` removed from `redactions.scm`.** The current grammar no
+  longer has that node, and Zed rejects a language whose query references an
+  unknown node.
+- **Six new V snippets**: `fnc` (contract function), `req`, `ens`, `sp`
+  (spawn), `int128` and `uint128` - 77 V snippets, 82 including VSS.
+- **Verification workflow documented.** The README gains a Formal
+  verification section and `V: verify current file` / `V: verify workspace`
+  tasks; `docs/tests.md` explains solver setup (Z3 default, cvc5),
+  runtime-vs-static checking and exit code `3` (partial coverage).
+- **`scripts/check-extension.py` follows the pinned grammar repository** when
+  fetching `node-types.json` (the pin is a fork until the upstream PR merges),
+  and ignores the `(_)` wildcard when collecting node names.
+
 ## v0.8.0
 
 Released 2026-12-10.

@@ -8,8 +8,8 @@ repository = "https://github.com/metif12/zed-vlang"
 snippets = ["./snippets/v.json", "./snippets/vss.json"]
 
 [grammars.v]
-repository = "https://github.com/undivisible/tree-sitter-v"
-rev = "ed235d6c43c9e29ebcabe8c237cc6823599201c5"
+repository = "https://github.com/metif12/tree-sitter-v"
+rev = "79f87eb4039ec71f702de07538db871e81d6cb6c"
 
 # VSS (ui2 stylesheet) intentionally has no grammar entry here: it reuses Zed
 # core's built-in CSS grammar. An extension grammar named `css` is ignored

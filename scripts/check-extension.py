@@ -143,19 +143,26 @@ def main() -> int:
         fail("no snippets found")
 
     grammar_sources = {
-        "v": "https://raw.githubusercontent.com/undivisible/tree-sitter-v",
         "css": "https://raw.githubusercontent.com/tree-sitter/tree-sitter-css",
     }
     for lang, lang_cfg in configs.items():
         grammar_key = lang_cfg.get("grammar")
-        rev = (grammars.get(grammar_key, {}).get("rev")
+        grammar = grammars.get(grammar_key, {})
+        rev = (grammar.get("rev")
                or builtin_grammars.get(grammar_key, ""))
         if not re.fullmatch(r"[0-9a-f]{40}", rev):
             continue  # already reported above
         source = grammar_sources.get(grammar_key)
         if not source:
-            fail(f"scripts/check-extension.py: no node-types source for grammar {grammar_key!r}")
-            continue
+            # Follow the pinned repository, not a hardcoded one: the grammar
+            # may be a fork while an upstream fix is in review.
+            repo_url = grammar.get("repository", "")
+            m = re.fullmatch(r"https?://github\.com/([^/]+/[^/]+?)(?:\.git)?/?", repo_url)
+            if not m:
+                fail(f"scripts/check-extension.py: cannot derive a raw URL "
+                     f"from grammar repository {repo_url!r}")
+                continue
+            source = f"https://raw.githubusercontent.com/{m.group(1)}"
         url = f"{source}/{rev}/src/node-types.json"
         try:
             with urllib.request.urlopen(url, timeout=60) as resp:
@@ -174,6 +181,8 @@ def main() -> int:
             )
             text = re.sub(r"\(#[^()\n]*\)", "", text)
             used = sorted(set(re.findall(r"\(([a-z_][a-z0-9_]*)(?=[\s)])", text)))
+            # `(_)` is Tree-sitter's wildcard, not a node type.
+            used = [u for u in used if u != "_"]
             bad = [u for u in used if u not in node_types]
             if bad and node_types:
                 fail(f"languages/{lang}/{scm_path.name}: unknown node types for pinned {grammar_key} parser: {bad}")

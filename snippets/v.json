@@ -184,12 +184,49 @@
 		],
 		"description": "Code snippet for function 'fn'"
 	},
+	"snippet.fn.contract": {
+		"prefix": "fnc",
+		"body": [
+			"fn ${1:name}(${2:value} ${3:int}) ${4:int}",
+			"\trequires",
+			"\t\t${5:${2} > 0}",
+			"\tensures",
+			"\t\tresult >= ${2}",
+			"{",
+			"\t$0",
+			"}"
+		],
+		"description": "Code snippet for a function with requires/ensures contracts"
+	},
+	"snippet.requires": {
+		"prefix": "req",
+		"body": [
+			"requires",
+			"\t${1:condition}"
+		],
+		"description": "Code snippet for a requires precondition"
+	},
+	"snippet.ensures": {
+		"prefix": "ens",
+		"body": [
+			"ensures",
+			"\t${1:result >= value}"
+		],
+		"description": "Code snippet for an ensures postcondition"
+	},
 	"snippet.go": {
 		"prefix": "go",
 		"body": [
 			"go ${1:function}($0)"
 		],
 		"description": "Code snippet for concurrency 'go'"
+	},
+	"snippet.spawn": {
+		"prefix": "sp",
+		"body": [
+			"spawn ${1:function}($0)"
+		],
+		"description": "Code snippet for concurrency 'spawn'"
 	},
 	"snippet.goto": {
 		"prefix": "got",
@@ -359,6 +396,20 @@
 			"i64"
 		],
 		"description": "Code snippet for Signed 64-bit Integer"
+	},
+	"snippet.type.i128": {
+		"prefix": "int128",
+		"body": [
+			"i128"
+		],
+		"description": "Code snippet for Signed 128-bit Integer"
+	},
+	"snippet.type.u128": {
+		"prefix": "uint128",
+		"body": [
+			"u128"
+		],
+		"description": "Code snippet for Unsigned 128-bit Integer"
 	},
 	"snippet.type.int": {
 		"prefix": "int",

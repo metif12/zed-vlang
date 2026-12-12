@@ -5,7 +5,7 @@ title: Snippet reference
 
 # Snippet reference
 
-71 snippets in snippets/v.json (scope dropped, first prefix kept from the VS Code originals; the 12 veb web-framework snippets from upstream PR 608 live in the same file because Zed matches snippet files by language name).
+77 snippets in snippets/v.json (scope dropped, first prefix kept from the VS Code originals; the 12 veb web-framework snippets from upstream PR 608 and the 6 V-master additions live in the same file because Zed matches snippet files by language name).
 
 | Name | Prefix | Description |
 |---|---|---|
@@ -17,9 +17,11 @@ title: Snippet reference
 | snippet.defer | def | Code snippet for 'defer' block |
 | snippet.else | el | Code snippet for 'else' statement |
 | snippet.elseif | elf | Code snippet for 'else if' statement |
+| snippet.ensures | ens | Code snippet for an ensures postcondition |
 | snippet.enum | en | Code snippet for 'enum' |
 | snippet.error | err | Code snippet for returning an error |
 | snippet.flag | fl | Code snippet for '#flag' |
+| snippet.fn.contract | fnc | Code snippet for a function with requires/ensures contracts |
 | snippet.fn.eprint | epr | Code snippet for standard based function 'eprint' |
 | snippet.fn.eprintln | eprl | Code snippet for standard based function 'eprintln' |
 | snippet.fn.init | finit | Code snippet for 'init' function |
@@ -46,7 +48,9 @@ title: Snippet reference
 | snippet.or | or | Code snippet for 'or' block on Option/Result |
 | snippet.or.return | orer | Code snippet for propagating an error with 'or' |
 | snippet.public.function | pub | Code snippet for public function 'pub fn' |
+| snippet.requires | req | Code snippet for a requires precondition |
 | snippet.return | ret | Code snippet for 'return' |
+| snippet.spawn | sp | Code snippet for concurrency 'spawn' |
 | snippet.struct | stru | Code snippet for 'struct' |
 | snippet.test.fn | test | Code snippet for a test function |
 | snippet.type | ty | Code snippet for 'type' definition |
@@ -57,12 +61,14 @@ title: Snippet reference
 | snippet.type.f32 | float32 | Code snippet for 32-bit FloatingPoint |
 | snippet.type.f64 | float64 | Code snippet for 64-bit FloatingPoint |
 | snippet.type.i16 | int16 | Code snippet for Signed 16-bit Integer |
+| snippet.type.i128 | int128 | Code snippet for Signed 128-bit Integer |
 | snippet.type.i64 | int64 | Code snippet for Signed 64-bit Integer |
 | snippet.type.i8 | int8 | Code snippet for Signed 8-bit Integer |
 | snippet.type.int | int | Code snippet for Signed 32-bit Integer |
 | snippet.type.rune | rune | Code snippet for a Unicode code point |
 | snippet.type.string | str | Code snippet for String |
 | snippet.type.u16 | u16 | Code snippet for Unsigned 16-bit Integer |
+| snippet.type.u128 | uint128 | Code snippet for Unsigned 128-bit Integer |
 | snippet.type.u32 | u32 | Code snippet for Unsigned 32-bit Integer |
 | snippet.type.u64 | u64 | Code snippet for Unsigned 64-bit Integer |
 | snippet.type.voidptr | vptr | Code snippet for void* |
