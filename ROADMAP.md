@@ -46,12 +46,16 @@ Run buttons, and a docs site. `lv37/zed-v` ships none of those.
 
 ## Shipped since the last roadmap (measured)
 
-- V function contracts and recent V syntax. The grammar pin moves to a fork
-  rev (`metif12/tree-sitter-v@79f87eb`, proposed upstream as
-  `undivisible/tree-sitter-v#1`) for `requires`/`ensures`, `i128`/`u128`,
-  `spawn`, `nil`, `atomic`/`volatile` and `$match`. **measured**: 143/143
-  grammar corpus parses with Tree-sitter 0.25.10, and the extension validator
-  passes against the pinned node types.
+- V function contracts and modern V syntax. The grammar pin moves to a
+  combined fork rev (`metif12/tree-sitter-v@dc9a2b7`), carrying
+  `undivisible/tree-sitter-v#1` (`requires`/`ensures`, `i128`/`u128`,
+  `spawn`, `nil`, `atomic`/`volatile`, `$match`) and `#2` (`@[...]`
+  attributes, `[T]` generics with constraints, `!` propagation and `!T`
+  result types, `**`, named sum variants, anonymous struct/union types,
+  inline field modifiers, keyword field names, select send branches,
+  unnamed receivers, typed fixed-array literals). **measured**: 152/152
+  grammar corpus parses with Tree-sitter 0.25.10, and the extension
+  validator passes against the pinned node types.
 - `first_line_pattern` for V shebangs (`#!/usr/bin/env v`, `#!/usr/bin/v`,
   `#!/usr/bin/env -S v run`), so extensionless V scripts open as V. Verified
   against 4 real shebangs and 2 non-V ones it must reject.

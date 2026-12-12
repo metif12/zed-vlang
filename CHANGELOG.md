@@ -6,16 +6,24 @@ All notable changes, per release tag. Untagged work sits under
 ## Unreleased
 
 - **V function contracts and recent V syntax are highlighted.** The V grammar
-  pin moves to `metif12/tree-sitter-v@79f87eb` (proposed upstream as
+  pin moves to `metif12/tree-sitter-v@dc9a2b7` (proposed upstream as
   `undivisible/tree-sitter-v#1`) and adds `requires`/`ensures` contract
   clauses, `i128`/`u128`, `spawn`, `nil`, `atomic`/`volatile` types and
   `$match`. Contract keywords capture as `@keyword`; a contract-qualified
   return type such as `ensures.Time` still parses as a type.
+- **Modern V syntax follows the language again.** The combined fork pin also
+  carries `@[...]` attributes, `[T]` generic parameters with constraints,
+  `!` result propagation and `!T` result types, `**`/`**=`, named sum type
+  variants, anonymous struct/union types, inline struct field modifiers,
+  keyword field names, select send branches, unnamed method receivers and
+  `[3]int[1, 2, 3]` typed fixed-array literals
+  (`undivisible/tree-sitter-v#2`). Indexing and slicing keep their own parse.
 - **`imaginary_literal` removed from `redactions.scm`.** The current grammar no
   longer has that node, and Zed rejects a language whose query references an
   unknown node.
-- **Six new V snippets**: `fnc` (contract function), `req`, `ens`, `sp`
-  (spawn), `int128` and `uint128` - 77 V snippets, 82 including VSS.
+- **Nine new V snippets**: `fnc` (contract function), `req`, `ens`, `sp`
+  (spawn), `int128`, `uint128`, `fng` (generic function), `strug` (generic
+  struct) and `attr` - 80 V snippets, 85 including VSS.
 - **Verification workflow documented.** The README gains a Formal
   verification section and `V: verify current file` / `V: verify workspace`
   tasks; `docs/tests.md` explains solver setup (Z3 default, cvc5),

@@ -41,7 +41,7 @@ symbols, call hierarchy and code actions — read off the live server.
 
 ### Snippets
 
-77 V prefixes plus 5 VSS snippets with working tab stops, synced with upstream.
+80 V prefixes plus 5 VSS snippets with working tab stops, synced with upstream.
 
 </div>
 
@@ -75,9 +75,10 @@ Ported from the feature set of
 [`vscode-vlang`](https://github.com/vlang/vscode-vlang): the same
 Tree-sitter-backed highlighting ideas, the same VLS-first approach to
 completion/diagnostics/code actions, and the same (superset) snippet set —
-our 77 V snippets cover all 59 upstream ones, the 12 `veb` snippets from
-upstream PR #608 and 6 V-master additions (`fnc`, `req`, `ens`, `sp`,
-`int128`, `uint128`), and the VSS language adds upstream's 5 `.vss` snippets,
+our 80 V snippets cover all 59 upstream ones, the 12 `veb` snippets from
+upstream PR #608 and 9 V-master additions (`fnc`, `req`, `ens`, `sp`,
+`int128`, `uint128`, `fng`, `strug`, `attr`), and the VSS language adds
+upstream's 5 `.vss` snippets,
 with fixed descriptions and richer tab stops.
 
 ## Contents
@@ -114,7 +115,7 @@ with fixed descriptions and richer tab stops.
   tokens. Go-to-definition and rename additionally need V's V1
   compatibility compiler (`make` on `PATH`). VLS is resolved from `PATH`
   (`v ls --install`); there is no managed download.
-- **Snippets**: 77 V prefixes (`fn`, `fnc`, `for`, `stru`, `vapp`, …) and 5
+- **Snippets**: 80 V prefixes (`fn`, `fnc`, `fng`, `for`, `stru`, `strug`, `vapp`, …) and 5
   VSS snippets with working tab stops.
 - **Formal verification**: `requires`/`ensures` contracts highlight and have
   snippets (`fnc`, `req`, `ens`); the task list adds `v verify` for a file or
